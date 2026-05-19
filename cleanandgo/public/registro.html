@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | Clean and Go</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header>
+    <h1>Clean and Go</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="../login.html">Iniciar Sesión</a></li>
+        <li><a href="registro.html" class="active">Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-section">
+    <h2>Crear Cuenta de Cliente</h2>
+    <p>Regístrate para acceder a todos nuestros servicios y hacer seguimiento de tus pedidos.</p>
+
+    <form action="../includes/registro.php" method="POST">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="password">Contraseña:</label>
+      <input type="password" id="password" name="password" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono">
+
+      <label for="direccion">Dirección:</label>
+      <textarea id="direccion" name="direccion" rows="3"></textarea>
+
+      <button type="submit" class="btn">Registrarse</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+      ¿Ya tienes una cuenta? <a href="../login.html">Inicia sesión aquí</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>© 2025 Clean and Go | Todos los derechos reservados</p>
+  </footer>
+  <!-- Al final del body, antes de cerrar </body> -->
+<script src="js/scripts.js"></script>
+</body>
+</html>

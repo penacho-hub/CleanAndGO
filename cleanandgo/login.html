@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión | Clean and Go</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-container {
+      display: flex;
+      min-height: 80vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .login-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0077cc, #00a8ff);
+    }
+    
+    .login-info {
+      background: #f0f7ff;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      border-left: 4px solid #0077cc;
+    }
+    
+    .credenciales-demo {
+      background: #fff3cd;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 0.8rem;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e9ecef;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: #0077cc;
+      box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.1);
+    }
+    
+    .btn-login {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #0077cc, #00a8ff);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+    
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 119, 204, 0.3);
+    }
+    
+    .btn-login:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .error-message {
+      color: #dc3545;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+    
+    .demo-buttons {
+      display: flex;
+      gap: 5px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .demo-btn {
+      flex: 1;
+      padding: 6px 10px;
+      font-size: 0.7rem;
+      background: #6c757d;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .demo-btn:hover {
+      background: #5a6268;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Clean and Go</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="login.html" class="active">Iniciar Sesión</a></li>
+        <li><a href="public/registro.html">Registrarse</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="login-container">
+    <div class="login-box">
+      <h2 style="text-align: center; margin-bottom: 10px; color: #004b82;">Bienvenido</h2>
+      <p style="text-align: center; color: #666; margin-bottom: 30px;">Ingresa a tu cuenta</p>
+      
+      <div class="login-info">
+        <strong>🔐 Acceso General</strong>
+        <p>El sistema detectará automáticamente tu tipo de cuenta (Admin, Empleado o Cliente).</p>
+        <a href="public/registro.html" class="btn" style="display: block; text-align: center; margin-top: 10px; background: #28a745;">
+          📝 Crear Cuenta de Cliente
+        </a>
+      </div>
+      
+      <form action="includes/login.php" method="POST" id="loginForm">
+        <div class="form-group">
+          <label for="email">📧 Correo electrónico:</label>
+          <input type="email" id="email" name="email" class="form-control" required placeholder="tu@email.com">
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">🔒 Contraseña:</label>
+          <input type="password" id="password" name="password" class="form-control" required placeholder="••••••••">
+          <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <button type="submit" class="btn-login" id="submitBtn">
+          🚀 Iniciar Sesión
+        </button>
+      </form>
+
+      <!-- Credenciales demo -->
+      <div class="credenciales-demo">
+        <strong>🧪 Credenciales de Prueba:</strong>
+        <div class="demo-buttons">
+          <button class="demo-btn" onclick="rellenarCredenciales('admin')">Admin</button>
+          <button class="demo-btn" onclick="rellenarCredenciales('empleado')">Empleado</button>
+          <button class="demo-btn" onclick="rellenarCredenciales('cliente')">Cliente</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Clean and Go | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // JavaScript mejorado para el login
+    document.addEventListener('DOMContentLoaded', function() {
+      const form = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const submitBtn = document.getElementById('submitBtn');
+      const emailError = document.getElementById('emailError');
+      const passwordError = document.getElementById('passwordError');
+
+      // Validación en tiempo real
+      emailInput.addEventListener('blur', validarEmail);
+      passwordInput.addEventListener('input', validarPassword);
+
+      // Envío del formulario
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (validarFormulario()) {
+          enviarFormulario();
+        }
+      });
+
+      // Efectos de entrada
+      setTimeout(() => {
+        document.querySelector('.login-box').style.transform = 'translateY(0)';
+        document.querySelector('.login-box').style.opacity = '1';
+      }, 100);
+    });
+
+    function validarEmail() {
+      const email = document.getElementById('email').value;
+      const errorElement = document.getElementById('emailError');
+      
+      if (!email) {
+        mostrarError(errorElement, 'El email es obligatorio');
+        return false;
+      }
+      
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        mostrarError(errorElement, 'Por favor ingresa un email válido');
+        return false;
+      }
+      
+      limpiarError(errorElement);
+      return true;
+    }
+
+    function validarPassword() {
+      const password = document.getElementById('password').value;
+      const errorElement = document.getElementById('passwordError');
+      
+      if (!password) {
+        mostrarError(errorElement, 'La contraseña es obligatoria');
+        return false;
+      }
+      
+      if (password.length < 6) {
+        mostrarError(errorElement, 'La contraseña debe tener al menos 6 caracteres');
+        return false;
+      }
+      
+      limpiarError(errorElement);
+      return true;
+    }
+
+    function validarFormulario() {
+      const emailValido = validarEmail();
+      const passwordValido = validarPassword();
+      
+      return emailValido && passwordValido;
+    }
+
+    function enviarFormulario() {
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+      
+      // Mostrar loading
+      submitBtn.innerHTML = '⏳ Iniciando sesión...';
+      submitBtn.disabled = true;
+      
+      // Simular delay para mejor UX
+      setTimeout(() => {
+        document.getElementById('loginForm').submit();
+      }, 1000);
+    }
+
+    function mostrarError(elemento, mensaje) {
+      elemento.textContent = mensaje;
+      elemento.style.display = 'block';
+    }
+
+    function limpiarError(elemento) {
+      elemento.textContent = '';
+      elemento.style.display = 'none';
+    }
+
+    // Rellenar credenciales demo
+    function rellenarCredenciales(tipo) {
+      const credenciales = {
+        'admin': { email: 'admin@cleanandgo.com', password: 'password' },
+        'empleado': { email: 'empleado@cleanandgo.com', password: 'password' },
+        'cliente': { email: 'cliente@cleanandgo.com', password: 'password' }
+      };
+      
+      document.getElementById('email').value = credenciales[tipo].email;
+      document.getElementById('password').value = credenciales[tipo].password;
+      
+      // Validar automáticamente
+      validarEmail();
+      validarPassword();
+      
+      // Mostrar confirmación
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = `✅ ${tipo.charAt(0).toUpperCase() + tipo.slice(1)} cargado`;
+      submitBtn.style.background = '#28a745';
+      
+      setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.style.background = '';
+      }, 2000);
+    }
+
+    // Efectos visuales iniciales
+    document.querySelector('.login-box').style.transform = 'translateY(20px)';
+    document.querySelector('.login-box').style.opacity = '0';
+    document.querySelector('.login-box').style.transition = 'all 0.5s ease';
+  </script>
+</body>
+</html>

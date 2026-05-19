@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recolección | Clean and Go</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <header>
+    <h1>Clean and Go</h1>
+    <nav>
+      <ul>
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="pedido.html">Pedidos</a></li>
+        <li><a href="recoleccion.html" class="active">Recolección</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a href="../login.html" class="btn-login">Iniciar Sesión</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="form-section">
+    <h2>Solicitud de Recolección</h2>
+    <p>Si ya tienes un pedido listo para recoger, completa los datos y nos pondremos en contacto.</p>
+
+    <form action="../includes/guardar_recoleccion.php" method="POST" id="recoleccionForm">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label for="direccion">Dirección:</label>
+      <input type="text" id="direccion" name="direccion" required>
+
+      <label for="hora">Hora preferida:</label>
+      <input type="time" id="hora" name="hora" required>
+
+      <label for="instrucciones">Instrucciones adicionales:</label>
+      <textarea id="instrucciones" name="instrucciones" rows="4" placeholder="Ejemplo: Dejar en portón azul, casa con número 15..."></textarea>
+
+      <button type="submit" class="btn">Solicitar Recolección</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px;">
+      ¿Ya tienes cuenta? <a href="../login.html">Inicia sesión para ver el estado de tus recolecciones</a>
+    </p>
+  </main>
+
+<!-- En el footer de pedido.html y recoleccion.html -->
+<footer>
+  <p>© 2025 Clean and Go | Horarios: Lun-Dom 8:00am - 8:00pm</p>
+  <p>Tel: 937 229 7386 | WhatsApp: +52 937 229 7386</p>
+  <div class="social">
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a> |
+    <a href="https://wa.me/529372297386?text=Hola,%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20lavandería" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+<!-- Al final del body, antes de cerrar </body> -->
+<script src="js/scripts.js"></script>
+</body>
+</html>

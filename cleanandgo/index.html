@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean and Go</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Clean and Go</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="public/pedido.html">Pedidos</a></li>
+                <li><a href="public/recoleccion.html">Recolección</a></li>
+                <li><a href="public/contacto.html">Contacto</a></li>
+                <li><a href="login.html" class="btn-login">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<!-- En la sección hero del index.html -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Tu ropa limpia, sin complicaciones</h2>
+    <p>En Clean and Go cuidamos tu ropa con procesos ecológicos, entregas rápidas y precios accesibles.</p>
+    <a href="public/pedido.html" class="btn">Hacer un pedido</a>
+    <a href="public/registro.html" class="btn btn-secondary">Registrarse</a>
+    <a href="https://wa.me/529372297386?text=Hola,%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20lavandería" 
+       target="_blank" 
+       class="btn" 
+       style="background: #25D366; margin-left: 20px; ;margin-top: 5px;">
+      💬 Consultar por WhatsApp
+    </a>
+  </div>
+  <img src="imagenes/lavadoras.jpg" alt="Lavandería Clean and Go" class="hero-img">
+</section>
+
+    <section class="features">
+        <h2>Nuestros Servicios</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Lavado y Planchado</h3>
+                <p>Deja tu ropa en manos expertas. Entregamos limpia, suave y lista para usar.</p>
+            </div>
+            <div class="card">
+                <h3>Recolección a Domicilio</h3>
+                <p>Solicita tu recolección sin salir de casa. ¡Vamos por tu ropa y te la devolvemos limpia!</p>
+            </div>
+            <div class="card">
+                <h3>Eco Friendly</h3>
+                <p>Usamos productos biodegradables para cuidar tu ropa y el planeta.</p>
+            </div>
+        </div>
+    </section>
+<style>
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+      font-weight: bold;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #128C7E;
+    }
+  </style>
+</head>
+<body>
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/529372297386?text=Hola,%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20lavandería" 
+     target="_blank" 
+     class="whatsapp-float">
+    💬 WhatsApp
+  </a>
+<!-- En el footer del index.html -->
+<footer>
+  <p>© 2025 Clean and Go | Horarios: Lun-Dom 8:00am - 8:00pm</p>
+  <p>Tel: 937 229 7386 | WhatsApp: +52 937 229 7386</p>
+  <div class="social">
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a> |
+    <a href="https://wa.me/529372297386?text=Hola,%20quiero%20más%20información%20sobre%20sus%20servicios%20de%20lavandería" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+<!-- Al final del body, antes de cerrar </body> -->
+
+</body>
+</html>
